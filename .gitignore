@@ -1,0 +1,14 @@
+# 构建产物（含测试工程自身的 bin/obj）
+bin/
+obj/
+
+# Visual Studio / IDE
+.vs/
+*.user
+
+# 运行期数据与导出目录（默认位于 exe 旁，即 bin/ 之下；此处兜底忽略）
+backup/
+reports/
+# 说明：项目根的 Data/ 是产品源码目录（Data/DataContext.cs），不能整体忽略；
+# 运行期 Data 目录在 exe 旁（bin/ 下）已随 bin/ 忽略，这里只兜底忽略可能落在根 Data/ 的运行期 CSV。
+Data/*.csv

@@ -1,0 +1,166 @@
+﻿== P1 Models ==
+  PASS  枚举数值：Gender 男=1 女=2
+  PASS  枚举数值：GradeLevel 1~5 且可比较
+  PASS  Student 正常构造与 ToString
+  PASS  Student 学号：空、长度、非数字均拒绝（R8）
+  PASS  Student 学号：去首尾空格后接受 8 位数字
+  PASS  Student 姓名：空与超长拒绝，20 字边界接受
+  PASS  Student 性别：只接受男/女
+  PASS  Student 年龄：1~120 边界（R10）
+  PASS  Student 班级：空拒绝，去首尾空格
+  PASS  Student 入学年份：1900 ~ 当前年+1（R10）
+  PASS  Student Clone 为独立副本
+  PASS  Course 正常构造与 ToString
+  PASS  Course 课程号：空、格式、C000 拒绝，小写归一化（R9）
+  PASS  Course 名称：空拒绝，去首尾空格
+  PASS  Course 学分：0.5~10 边界（含小数）
+  PASS  Score 正常构造与属性
+  PASS  Score 学号/课程号校验与归一化
+  PASS  Score 分数范围：0~100（模型层）
+  PASS  Score 等级：90/80/70/60 边界
+  PASS  Score 是否及格：60 分边界（R2 常量）
+  PASS  Score 绩点：按反推公式 (分数-50)/10，不及格记 0
+
+== P2 Common ==
+  PASS  CsvFile：写出含逗号/引号字段并原样读回
+  PASS  CsvFile：UTF-8 无 BOM 且换行为 CRLF
+  PASS  CsvFile：读不存在的文件返回空列表
+  PASS  CsvFile：读空文件与只有表头的文件
+  PASS  CsvFile：读带 BOM 的 UTF-8 文件不残留 BOM 字符
+  PASS  CsvFile：解析引号内逗号、双引号与空字段
+  PASS  CsvFile：自动建目录，写入后不残留 .tmp（R4 替换）
+  PASS  CsvFile：表头与数据均为 null 时写出空文件
+  PASS  ConsoleHelper：汉字/ASCII 显示宽度
+  PASS  ConsoleHelper：PadRight/PadLeft 按显示宽度补齐
+  PASS  ConsoleHelper：Table 对齐、分隔线宽度、末列不补空格
+  PASS  ConsoleHelper：Table 无数据时输出（无数据）
+  PASS  ConsoleHelper：Table 末列为空时不补空格
+  PASS  ConsoleHelper：Confirm 默认否/默认是/空回车/非法输入重问/EOF
+  PASS  ConsoleHelper：ReadInt 合法/空/非数字/越界/取消/EOF
+  PASS  ConsoleHelper：ReadDouble 合法/越界/取消/EOF
+  PASS  ConsoleHelper：ReadDate 严格 yyyy-MM-dd/默认值/错误重问/EOF
+  PASS  ConsoleHelper：ReadString/ReadOptionalLine 空输入与 EOF
+  PASS  ConsoleHelper：ReadMenuChoice 合法/0/非法/越界/空/EOF
+  PASS  ConsoleHelper：Ok/Error/Warn 前缀与颜色安全
+  PASS  ConsoleHelper：Title/SubTitle/Line/Pause/ClearScreen 不抛异常
+
+== P3 Data ==
+  PASS  DataContext：首次运行生成 6/5/25 种子数据并落盘
+  PASS  DataContext：三文件表头、行数、格式与编码/换行
+  PASS  DataContext：相对数据目录按 exe 所在目录解析（S1 待确认实现）
+  PASS  DataContext：保存-重载往返，含逗号/引号字段
+  PASS  DataContext：单条脏数据跳过，其余正常加载
+  PASS  DataContext：只缺部分文件时不触发种子数据
+  PASS  DataContext：加载失败进入只读（R7），拒绝保存且原文件不变
+  PASS  DataContext：保存失败返回 false 且记录 LastError
+  PASS  DataContext：备份三文件且内容一致
+  PASS  DataContext：FindStudent/FindCourse 空值与未命中返回 null
+
+== P4 Services ==
+  PASS  StudentService：添加成功并落盘
+  PASS  StudentService：添加空对象与重复学号
+  PASS  StudentService：修改普通字段
+  PASS  StudentService：改学号同步成绩外键
+  PASS  StudentService：改学号占用与不存在/空对象
+  PASS  StudentService：删除学生级联删除成绩
+  PASS  StudentService：保存失败回滚（增/改/删）
+  PASS  StudentService：模糊查找与班级名去重排序
+  PASS  StudentService：服务层不向控制台打印
+  PASS  CourseService：添加成功并落盘
+  PASS  CourseService：空对象、重复课程号、学分防御校验
+  PASS  CourseService：修改普通字段
+  PASS  CourseService：改课程号同步成绩外键
+  PASS  CourseService：课程号占用与不存在/空对象
+  PASS  CourseService：删除课程级联删除成绩
+  PASS  CourseService：保存失败回滚（增/改/删）
+  PASS  CourseService：按课程统计选课人数
+  PASS  ScoreService：录入成功并落盘
+  PASS  ScoreService：四道校验（空对象/学生不存在/课程不存在/重复/分数范围）
+  PASS  ScoreService：修改成绩并回报原值
+  PASS  ScoreService：修改校验（不存在/分数越界）
+  PASS  ScoreService：删除成绩
+  PASS  ScoreService：保存失败回滚（增/改/删）
+  PASS  ScoreService：条件查询组合筛选
+  PASS  ScoreService：不及格名单与按学生/课程查询
+
+== P5 Statistics & Report ==
+  PASS  Statistics：全校概览验收数字
+  PASS  Statistics：学生统计（张三/李四/赵六）
+  PASS  Statistics：全校排行榜顺序/名次/绩点
+  PASS  Statistics：班级排行榜与并列名次（1,1,3）
+  PASS  Statistics：R5 未考者不参与排名，但班级人数含未考者
+  PASS  Statistics：全部课程统计验收数字
+  PASS  Statistics：无成绩课程的统计为零
+  PASS  Statistics：全部班级统计与排名验收数字
+  PASS  Statistics：成绩分布 5 段计数
+  PASS  Report：个人成绩单（张三）版式与数字
+  PASS  Report：个人成绩单不存在与暂无成绩
+  PASS  Report：全校班级报表版式与数字（11.21 样例）
+  PASS  Report：指定班级报表版式与数字（11.22 样例）
+  PASS  Report：无不及格班级显示（无不及格）
+  PASS  Report：导出宽表 CSV（11 列、BOM、25 行）
+  PASS  Report：SaveText 保存文本（UTF-8 无 BOM）
+
+== P6 UI & Program ==
+  PASS  MainMenu：横幅、概览、非法选项重画、0 退出
+  PASS  StudentMenu：列表（非法排序重问）、查找、成绩明细
+  PASS  StudentMenu：添加、修改、删除（含取消删除）
+  PASS  CourseMenu：列表、添加、删除、课程成绩明细
+  PASS  ScoreMenu：列表、录入、重复拦截、修改、删除
+  PASS  ScoreMenu：条件查询与不及格名单
+  PASS  ReportMenu：个人成绩单与班级报表
+  PASS  ReportMenu：课程统计、班级统计、分布、排行榜
+  PASS  SystemMenu：备份、导出、查看文件、重新加载、恢复演示数据
+  PASS  DataContext：RestoreSeed 重置数据与保存失败回滚
+  PASS  Program：首次启动、加载数据、退出保存、再见
+  PASS  Program：R7 加载失败进入只读、不覆盖原文件
+  PASS  Program：EOF（重定向输入耗尽）正常退出
+
+== P7 T01~T45 补齐 ==
+  PASS  T01 首次运行自动建数据
+  PASS  T02 学生列表排序（学号升序）
+  PASS  T03 学生列表排序（年龄降序）
+  PASS  T05 添加重复学号（界面拒绝并重问）
+  PASS  T06 学号非 8 位（界面提示并重问）
+  PASS  T08 修改学生学号（界面外键同步）
+  PASS  T10 删除学生取消确认（输 n）
+  PASS  T14 学分越界后改合法值（界面重问）
+  PASS  T16 课程成绩排名（C002 降序与及格率）
+  PASS  T20 序号越界校验（0 ~ 6）
+  PASS  T21 分数越界校验（0 ~ 100）
+  PASS  T36 空数据统计（三个 CSV 只有表头）
+  PASS  T44 恢复演示数据（先加数据再恢复）
+  PASS  T45 重新加载（手工改 CSV 后读到新值）
+
+== P7 11.1~11.29 输出快照 ==
+  PASS  快照 11.1 首次启动
+  PASS  快照 11.2 学生列表
+  PASS  快照 11.3 添加学生
+  PASS  快照 11.4 修改学生
+  PASS  快照 11.5 删除学生（连带删成绩）
+  PASS  快照 11.6 查找学生
+  PASS  快照 11.7 查看某个学生的成绩
+  PASS  快照 11.8 课程列表
+  PASS  快照 11.9 添加课程
+  PASS  快照 11.10 删除课程（连带删成绩）
+  PASS  快照 11.11 课程成绩排名
+  PASS  快照 11.12 成绩列表
+  PASS  快照 11.13 录入成绩
+  PASS  快照 11.14 重复录入被拦截
+  PASS  快照 11.15 输入校验
+  PASS  快照 11.16 修改成绩
+  PASS  快照 11.17 删除成绩
+  PASS  快照 11.18 条件查询
+  PASS  快照 11.19 不及格名单
+  PASS  快照 11.20 个人成绩单
+  PASS  快照 11.21 班级成绩报表（全校）
+  PASS  快照 11.22 单个班级报表
+  PASS  快照 11.23 全部课程统计
+  PASS  快照 11.24 全部班级统计
+  PASS  快照 11.25 成绩分布图
+  PASS  快照 11.26 排行榜
+  PASS  快照 11.27 数据备份
+  PASS  快照 11.28 查看数据文件位置
+  PASS  快照 11.29 导出宽表 CSV
+
+通过 149，失败 0
